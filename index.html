@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>जन्मदिन मुबारक हो, सचिन भैया! 🎉</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800;900&family=Poppins:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-wrap" id="scroll-progress-wrap" hidden>
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Ambient Background Effects -->
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Background Fireworks & Confetti Canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Controls -->
+  <div class="top-controls" id="top-controls" hidden>
+    <button id="music-toggle" class="pill-btn" aria-label="संगीत चालू या बंद करें">
+      <span id="music-icon">🎵</span>
+      <span id="music-label">संगीत: चालू</span>
+    </button>
+    <button id="fireworks-btn" class="pill-btn accent-pill">
+      🎆 आतिशबाज़ी चलाएं!
+    </button>
+  </div>
+
+  <!-- Stage 1: Surprise Gift Box Entry -->
+  <section id="entry-screen" class="entry-screen">
+    <div class="entry-card">
+      <div class="sparkle-badge">✨ रितेश की तरफ से एक खास सरप्राइज़ ✨</div>
+      <h1 class="entry-title">सचिन भैया के लिए<br />एक स्पेशल तोहफ़ा!</h1>
+      <p class="entry-subtitle">खोलने के लिए नीचे दिए गए गिफ्ट बॉक्स पर क्लिक करें 👇</p>
+
+      <button id="gift-box-btn" class="gift-box" aria-label="सरप्राइज़ गिफ्ट बॉक्स खोलें">
+        <div class="gift-lid">
+          <div class="gift-bow"></div>
+        </div>
+        <div class="gift-body">
+          <div class="gift-ribbon-v"></div>
+          <div class="gift-ribbon-h"></div>
+        </div>
+        <span class="tap-hint">टैप करें! 🎁</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Main Celebration Content -->
+  <main id="main-content" class="main-content" hidden>
+    <!-- Hero Section -->
+    <header class="hero-section">
+      <div class="hero-badge">🎂 स्पेशल बर्थडे सेलिब्रेशन 🎂</div>
+
+      <div class="portrait-wrap">
+        <button id="bhaiya-photo-btn" class="portrait-btn" aria-label="सचिन भैया की फोटो पर टैप करें">
+          <span class="portrait-crown" aria-hidden="true">👑</span>
+          <span class="portrait-ring" aria-hidden="true"></span>
+          <img
+            src="sachin-bhaiya.jpg"
+            alt="सचिन भैया"
+            class="portrait-img"
+          />
+        </button>
+        <p id="photo-compliment" class="photo-compliment">फोटो पर टैप करें ✨</p>
+      </div>
+
+      <h1 class="hero-title">
+        जन्मदिन मुबारक हो,<br />
+        <span class="highlight-name">सचिन भैया!</span> 🎉
+      </h1>
+      <p class="hero-subtitle">
+        आपके छोटे भाई <strong>रितेश</strong> की तरफ से जन्मदिन की ढेरों शुभकामनाएं!
+        आज का दिन सिर्फ आपके नाम है — नीचे स्क्रॉल करें और हर सरप्राइज़ का मज़ा लें 👇
+      </p>
+
+      <div class="hero-actions">
+        <button id="send-love-btn" class="primary-btn">
+          ❤️ भैया को प्यार भेजें (<span id="love-count">0</span>)
+        </button>
+        <a href="#cake-section" class="secondary-btn">🎂 केक काटें</a>
+      </div>
+    </header>
+
+    <!-- Section 1: Balloon Pop Game -->
+    <section id="balloon-section" class="card-section reveal-section">
+      <div class="section-header">
+        <h2>🎈 गुब्बारे फोड़ो और सरप्राइज़ पाओ!</h2>
+        <p>हर गुब्बारे में आपके लिए एक खास संदेश छिपा है — फोड़कर देखें! (<span id="popped-count">0</span>/6)</p>
+      </div>
+
+      <div class="balloon-stage" id="balloon-stage">
+        <!-- Balloons injected by JS -->
+      </div>
+
+      <div id="balloon-message-box" class="balloon-message-box" aria-live="polite">
+        किसी भी गुब्बारे पर क्लिक करें! 👆
+      </div>
+
+      <button id="reset-balloons-btn" class="small-btn" hidden>🔄 फिर से गुब्बारे लाएं</button>
+    </section>
+
+    <!-- Section 2: Interactive Cake & Candles -->
+    <section id="cake-section" class="card-section cake-section reveal-section">
+      <div class="section-header">
+        <h2>🎂 बर्थडे केक का समय!</h2>
+        <p id="cake-instruction">आँखें बंद करें, एक विश मांगें और मोमबत्तियां बुझाएं!</p>
+      </div>
+
+      <div class="cake-arena">
+        <div class="cake-wrapper" id="cake-wrapper">
+          <!-- Interactive Draggable Knife -->
+          <div class="cake-knife" id="cake-knife" aria-hidden="true">🔪</div>
+          <div class="cut-guide" id="cut-guide" aria-hidden="true"></div>
+          <div class="cut-seam" id="cut-seam" aria-hidden="true"></div>
+
+          <!-- Candles -->
+          <div class="candles-row" id="candles-row">
+            <div class="candle">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+            </div>
+            <div class="candle">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+            </div>
+            <div class="candle">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+            </div>
+          </div>
+
+          <!-- Cake Tiers -->
+          <div class="cake-body-group">
+            <div class="cake-tier top-tier">
+              <div class="frosting"></div>
+              <span class="cake-name">सचिन</span>
+            </div>
+            <div class="cake-tier bottom-tier">
+              <div class="frosting"></div>
+              <div class="sprinkles"></div>
+            </div>
+          </div>
+
+          <!-- Separated Slice that slides out when cut -->
+          <div class="cake-slice" aria-hidden="true">
+            <div class="slice-frosting"></div>
+            <div class="slice-layer-1"></div>
+            <div class="slice-cream"></div>
+            <div class="slice-layer-2"></div>
+          </div>
+
+          <div class="cake-plate"></div>
+        </div>
+
+        <div id="cake-celebration-msg" class="cake-celebration-msg" hidden>
+          🥳 वाह! केक कट गया! अब पार्टी शुरू! 🍰🎊
+        </div>
+      </div>
+
+      <div class="cake-controls">
+        <button id="blow-candles-btn" class="primary-btn">💨 मोमबत्तियां बुझाएं</button>
+        <button id="cut-cake-btn" class="primary-btn" hidden>🔪 या यहाँ टैप करके काटें!</button>
+        <button id="reset-cake-btn" class="small-btn" hidden>🔄 फिर से केक सजाएं</button>
+      </div>
+    </section>
+
+    <!-- Section 3: Spin the Wheel -->
+    <section id="wheel-section" class="card-section reveal-section">
+      <div class="section-header">
+        <h2>🎡 भैया का सरप्राइज़ व्हील!</h2>
+        <p>पहिया घुमाएं और देखें आज भैया को कौन सा खास इनाम या टाइटल मिलता है!</p>
+      </div>
+
+      <div class="wheel-container">
+        <div class="wheel-pointer">▼</div>
+        <canvas id="wheel-canvas" width="320" height="320"></canvas>
+      </div>
+
+      <button id="spin-btn" class="primary-btn">🎯 पहिया घुमाएं!</button>
+      <div id="wheel-result" class="wheel-result" hidden></div>
+    </section>
+
+    <!-- Section 3.5: Scratch Card & Birthday Josh Meter -->
+    <section id="scratch-section" class="card-section reveal-section">
+      <div class="section-header">
+        <h2>🎟️ गोल्डन स्क्रैच कार्ड!</h2>
+        <p>अपनी उंगली से कार्ड को खुरचें (Scratch करें) और रितेश का सीक्रेट वाउचर पाएं!</p>
+      </div>
+
+      <div class="scratch-card-box">
+        <div class="scratch-secret">
+          <span class="voucher-tag">🍕 पार्टी कूपन अलर्ट! 🍕</span>
+          <h3>सचिन भैया, आज आपकी तरफ से शानदार पार्टी पक्की! 🎉</h3>
+          <p>रितेश की तरफ से प्यार भरा ऑर्डर — पार्टी कब दे रहे हो भैया? 😋</p>
+        </div>
+        <canvas id="scratch-canvas" width="300" height="150"></canvas>
+      </div>
+      <button id="reset-scratch-btn" class="small-btn" hidden>🔄 फिर से स्क्रैच करें</button>
+    </section>
+
+    <section id="josh-section" class="card-section reveal-section">
+      <div class="section-header">
+        <h2>🔥 भैया का बर्थडे जोश मीटर!</h2>
+        <p>स्लाइडर को 100% तक ले जाकर धमाका देखें!</p>
+      </div>
+
+      <div class="josh-meter">
+        <div class="josh-emoji" id="josh-emoji">😎</div>
+        <div class="josh-status" id="josh-status">अभी जोश: 50% — मूड बन रहा है!</div>
+        <input
+          type="range"
+          id="josh-slider"
+          class="josh-slider"
+          min="0"
+          max="100"
+          value="50"
+          aria-label="बर्थडे जोश मीटर"
+        />
+      </div>
+    </section>
+
+    <!-- Section 4: Flip Cards (Hindi Wishes) -->
+    <section id="wishes-section" class="card-section reveal-section">
+      <div class="section-header">
+        <h2>💌 दिल से दुआएं (कार्ड पलटें!)</h2>
+        <p>हर कार्ड पर क्लिक करके भैया के लिए खास संदेश पढ़ें</p>
+      </div>
+
+      <div class="flip-grid">
+        <div class="flip-card" tabindex="0">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <span class="card-emoji">🌟</span>
+              <h3>सफलता</h3>
+              <p>खोलने के लिए टैप करें</p>
+            </div>
+            <div class="flip-back">
+              <p>
+                "आसमान की बुलंदियां आपके कदम चूमें, हर नए साल में आपकी तरक्की और कामयाबी दोगुनी हो!"
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" tabindex="0">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <span class="card-emoji">💪</span>
+              <h3>सेहत और खुशी</h3>
+              <p>खोलने के लिए टैप करें</p>
+            </div>
+            <div class="flip-back">
+              <p>
+                "ईश्वर आपको हमेशा अच्छी सेहत, लंबी उम्र और चेहरे पर कभी न खत्म होने वाली मुस्कान दे!"
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" tabindex="0">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <span class="card-emoji">🛡️</span>
+              <h3>हमारा सहारा</h3>
+              <p>खोलने के लिए टैप करें</p>
+            </div>
+            <div class="flip-back">
+              <p>
+                "आप सिर्फ बड़े भाई नहीं, हमारे सबसे अच्छे दोस्त और हर मुश्किल में हमारी सबसे बड़ी ताकत हैं!"
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" tabindex="0">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <span class="card-emoji">🍕</span>
+              <h3>पार्टी अलर्ट!</h3>
+              <p>खोलने के लिए टैप करें</p>
+            </div>
+            <div class="flip-back">
+              <p>
+                "इतनी अच्छी वेबसाइट और दुआओं के बाद एक शानदार पार्टी तो बनती है भैया! बताइए कब चलें? 😄"
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Interactive Wish Wall -->
+    <section id="wall-section" class="card-section reveal-section">
+      <div class="section-header">
+        <h2>📝 दुआओं की दीवार</h2>
+        <p>सचिन भैया के लिए अपना प्यारा सा संदेश यहाँ जोड़ें!</p>
+      </div>
+
+      <form id="wish-form" class="wish-form">
+        <input
+          type="text"
+          id="sender-name"
+          placeholder="आपका नाम (जैसे: छोटा भाई / दोस्त)"
+          maxlength="30"
+          required
+        />
+        <textarea
+          id="wish-text"
+          rows="2"
+          placeholder="भैया के लिए अपनी विश लिखें..."
+          maxlength="160"
+          required
+        ></textarea>
+        <button type="submit" class="primary-btn">✨ दीवार पर चिपकाएं</button>
+      </form>
+
+      <div id="wish-wall" class="wish-wall">
+        <!-- Wishes populated by JS -->
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>आपके भाई <strong>रितेश</strong> की तरफ से ढेर सारे प्यार के साथ ❤️ | हैप्पी बर्थडे <strong>सचिन भैया</strong>! 🎂🎉</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
